@@ -3,9 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>PagNav 2.0 | Dashboard</title>
+    <title>Math Master | Reto Mental</title>
     
-    <!-- Icono de Pestaña (Favicon) -->
     <link rel="icon" type="image/png" href="assets/icono%20de%20la%20app-64x64.png">
     <link rel="manifest" href="manifest.json">
     <meta name="theme-color" content="#09090b">
@@ -20,306 +19,286 @@
     <link rel="stylesheet" href="css/modals.css">
     <link rel="stylesheet" href="css/buttons.css">
     <link rel="stylesheet" href="css/customizer.css">
-    <link rel="stylesheet" id="theme-link" href="css/themes/modern_dark.css">
+    <link rel="stylesheet" href="css/math-app.css">
+    <link rel="stylesheet" id="theme-link" href="css/themes/modern_dark/main.css">
     
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
-    <script src="https://cdn.jsdelivr.net/npm/sortablejs@1.15.0/Sortable.min.js"></script>
 </head>
 <body>
     <header class="main-header">
         <div class="logo">
             <div class="logo-icon">
-                <i class="fas fa-rocket"></i>
+                <i class="fas fa-calculator"></i>
             </div>
             <div class="logo-text">
-                <h1>PAGNAV</h1>
-                <p>Cloud Dashboard</p>
+                <h1>MATH MASTER</h1>
+                <p>Entrenamiento Cerebral</p>
             </div>
         </div>
         <div class="header-actions">
-            <button id="logout-btn" class="header-btn logout-btn" title="Cerrar Sesión">
-                <i class="fas fa-power-off"></i>
+            <button id="stats-btn" class="header-btn" title="Estadísticas">
+                <i class="fas fa-trophy"></i>
             </button>
-            <div id="offline-indicator" class="header-btn" title="Estado de Conexión" style="color: #10b981; cursor: default;">
-                <i class="fas fa-cloud"></i>
-            </div>
             <button id="toggle-customizer" class="header-btn" title="Personalizar">
                 <i class="fas fa-palette"></i>
             </button>
-            <a href="config.html" class="header-btn primary-btn">
-                <i class="fas fa-plus"></i> <span>Nueva App</span>
-            </a>
         </div>
     </header>
 
-    <main id="app-grid" class="app-grid">
-        <!-- Apps dinámicas -->
+    <main id="game-container" class="game-container">
+        <!-- Pantalla de Selección de Categoría -->
+        <div id="category-screen" class="screen active">
+            <div class="menu-content">
+                <h2 class="animate-title">Elige Operación</h2>
+                <div class="difficulty-grid">
+                    <button class="diff-card" data-category="add">
+                        <i class="fas fa-plus"></i>
+                        <span>Suma</span>
+                    </button>
+                    <button class="diff-card" data-category="sub">
+                        <i class="fas fa-minus"></i>
+                        <span>Resta</span>
+                    </button>
+                    <button class="diff-card" data-category="mult">
+                        <i class="fas fa-times"></i>
+                        <span>Multiplicación</span>
+                    </button>
+                    <button class="diff-card" data-category="div">
+                        <i class="fas fa-divide"></i>
+                        <span>División</span>
+                    </button>
+                    <button class="diff-card" data-category="pow">
+                        <i class="fas fa-superscript"></i>
+                        <span>Potencias</span>
+                    </button>
+                    <button class="diff-card" data-category="sqrt">
+                        <i class="fas fa-square-root-alt"></i>
+                        <span>Raíces</span>
+                    </button>
+                    <button class="diff-card" data-category="perc">
+                        <i class="fas fa-percentage"></i>
+                        <span>Porcentajes</span>
+                    </button>
+                    <button class="diff-card" data-category="frac">
+                        <i class="fas fa-chart-pie"></i>
+                        <span>Fracciones</span>
+                    </button>
+                    <button class="diff-card" data-category="seq">
+                        <i class="fas fa-ellipsis-h"></i>
+                        <span>Sucesiones</span>
+                    </button>
+                    <button class="diff-card" data-category="mcm">
+                        <i class="fas fa-list-ol"></i>
+                        <span>mcm / MCD</span>
+                    </button>
+                    <button class="diff-card" data-category="mix">
+                        <i class="fas fa-random"></i>
+                        <span>Mezcla</span>
+                    </button>
+                    <button class="diff-card" data-category="expert">
+                        <i class="fas fa-brain"></i>
+                        <span>Ecuaciones</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Pantalla de Selección de Modo -->
+        <div id="mode-screen" class="screen">
+            <div class="menu-content">
+                <h2 class="animate-title">Personaliza tu Reto</h2>
+                
+                <div class="setting-item">
+                    <label>Nivel de Dificultad</label>
+                    <div class="difficulty-selector">
+                        <button class="diff-opt active" data-diff="1">Novato</button>
+                        <button class="diff-opt" data-diff="2">Aprendiz</button>
+                        <button class="diff-opt" data-diff="3">Pro</button>
+                        <button class="diff-opt" data-diff="4">Maestro</button>
+                        <button class="diff-opt" data-diff="5">Élite</button>
+                        <button class="diff-opt" data-diff="6">Insano</button>
+                    </div>
+                </div>
+
+                <div class="settings-container">
+                    <div class="setting-item">
+                        <label>Tiempo por pregunta (segundos)</label>
+                        <div class="timer-config">
+                            <input type="number" id="custom-timer" value="10" min="3" max="60">
+                            <button id="toggle-timed" class="toggle-btn active">Activado</button>
+                        </div>
+                    </div>
+
+                    <div class="setting-item">
+                        <label>Modo de Respuesta</label>
+                        <div class="input-mode-selector">
+                            <button class="mode-opt active" data-mode="choice">
+                                <i class="fas fa-th-large"></i> Opción Múltiple
+                            </button>
+                            <button class="mode-opt" data-mode="text">
+                                <i class="fas fa-keyboard"></i> Teclado Fluido
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <button id="start-game-btn" class="primary-btn large">¡Empezar Juego!</button>
+                <button class="back-btn"><i class="fas fa-arrow-left"></i> Volver</button>
+            </div>
+        </div>
+
+        <!-- Pantalla de Juego -->
+        <div id="game-screen" class="screen">
+            <div class="game-header">
+                <div id="timer-wrapper" class="timer-bar"><div id="timer-progress"></div></div>
+                <div class="game-stats">
+                    <span id="score"><i class="fas fa-star" style="color: #fbbf24; margin-right: 8px;"></i>Puntos: 0</span>
+                    <span id="level-indicator"><i class="fas fa-trophy" style="color: var(--accent); margin-right: 8px;"></i>Nivel: 1</span>
+                </div>
+            </div>
+            <div class="question-container">
+                <div id="question-text" class="question-text">?</div>
+                
+                <!-- Contenedor Opción Múltiple -->
+                <div id="choice-container" class="options-grid"></div>
+                
+                <!-- Contenedor Teclado -->
+                <div id="text-container" class="text-input-wrapper" style="display: none;">
+                    <input type="number" id="answer-input" placeholder="..." autocomplete="off">
+                </div>
+            </div>
+            <button class="exit-btn"><i class="fas fa-times"></i> Salir</button>
+        </div>
+
+        <!-- Pantalla de Resultados -->
+        <div id="result-screen" class="screen">
+            <div class="result-content">
+                <i class="fas fa-star final-icon"></i>
+                <h2>¡Buen trabajo!</h2>
+                <div class="final-score" id="final-score">Puntos: 0</div>
+                <p id="high-score-msg"></p>
+                <div class="result-actions">
+                    <button id="restart-btn" class="primary-btn large">Volver a Jugar</button>
+                    <button id="menu-btn" class="primary-btn large secondary">Menú Principal</button>
+                </div>
+            </div>
+        </div>
     </main>
 
-    <!-- Panel de Personalización (Estudio de Estilo) -->
+    <!-- Modal de Estadísticas -->
+    <div id="stats-modal" class="info-modal">
+        <div class="info-modal-content">
+            <div class="modal-header">
+                <h2>Tus Récords</h2>
+                <button id="close-stats" class="icon-btn"><i class="fas fa-times"></i></button>
+            </div>
+            <div class="info-divider"></div>
+            <div id="stats-content" class="stats-list"></div>
+        </div>
+    </div>
+
+    <!-- Panel de Personalización -->
     <aside id="customizer-panel" class="customizer-panel">
         <div class="panel-header">
             <h2>Estudio de Estilo</h2>
             <button id="close-customizer" class="icon-btn"><i class="fas fa-times"></i></button>
         </div>
-        
         <div class="panel-content">
+            <section class="settings-section">
+                <h3>Identidad</h3>
+                <div class="control-group" style="margin-bottom: 15px;">
+                    <label>Nombre de la App</label>
+                    <input type="text" id="config-app-name" placeholder="MATH MASTER" style="width:100%; background:rgba(0,0,0,0.3); border:1px solid var(--glass-border); color:#fff; padding:10px; border-radius:10px;">
+                </div>
+                <div class="control-group">
+                    <label>Subtítulo</label>
+                    <input type="text" id="config-app-sub" placeholder="Entrenamiento Cerebral" style="width:100%; background:rgba(0,0,0,0.3); border:1px solid var(--glass-border); color:#fff; padding:10px; border-radius:10px;">
+                </div>
+            </section>
+
             <section class="settings-section">
                 <h3>Prestigio & Negocios</h3>
                 <div class="theme-presets">
-                    <div class="theme-option">
-                        <button class="preset-btn" data-theme="modern_dark"></button>
-                        <span class="theme-name">Onyx Executive</span>
-                    </div>
-                    <div class="theme-option">
-                        <button class="preset-btn" data-theme="minimalist_white"></button>
-                        <span class="theme-name">Pure Studio</span>
-                    </div>
-                    <div class="theme-option">
-                        <button class="preset-btn" data-theme="luxury_onyx"></button>
-                        <span class="theme-name">Imperial Obsidian</span>
-                    </div>
-                    <div class="theme-option">
-                        <button class="preset-btn" data-theme="industrial_gold"></button>
-                        <span class="theme-name">Precision Gold</span>
-                    </div>
-                    <div class="theme-option">
-                        <button class="preset-btn" data-theme="coffee"></button>
-                        <span class="theme-name">Artisan Roast</span>
-                    </div>
-                    <div class="theme-option">
-                        <button class="preset-btn" data-theme="sports_psychology"></button>
-                        <span class="theme-name">Peak Performance</span>
-                    </div>
+                    <button class="preset-btn" data-theme="modern_dark"></button>
+                    <button class="preset-btn" data-theme="minimalist_white"></button>
+                    <button class="preset-btn" data-theme="luxury_onyx"></button>
+                    <button class="preset-btn" data-theme="industrial_gold"></button>
+                    <button class="preset-btn" data-theme="coffee"></button>
+                    <button class="preset-btn" data-theme="sports_psychology"></button>
                 </div>
             </section>
-
             <section class="settings-section">
                 <h3>Fantasía & Aventura</h3>
                 <div class="theme-presets">
-                    <div class="theme-option">
-                        <button class="preset-btn" data-theme="arcane_academy"></button>
-                        <span class="theme-name">Academia Arcana</span>
-                    </div>
-                    <div class="theme-option">
-                        <button class="preset-btn" data-theme="dragon_lair"></button>
-                        <span class="theme-name">Dragon's Lair</span>
-                    </div>
-                    <div class="theme-option">
-                        <button class="preset-btn" data-theme="pirate_cove"></button>
-                        <span class="theme-name">Pirate's Cove</span>
-                    </div>
-                    <div class="theme-option">
-                        <button class="preset-btn" data-theme="ancient_egypt"></button>
-                        <span class="theme-name">Ancient Egypt</span>
-                    </div>
-                    <div class="theme-option">
-                        <button class="preset-btn" data-theme="viking_runes"></button>
-                        <span class="theme-name">Runas Vikingas</span>
-                    </div>
-                    <div class="theme-option">
-                        <button class="preset-btn" data-theme="samurai"></button>
-                        <span class="theme-name">Senda Samurai</span>
-                    </div>
+                    <button class="preset-btn" data-theme="arcane_academy"></button>
+                    <button class="preset-btn" data-theme="dragon_lair"></button>
+                    <button class="preset-btn" data-theme="pirate_cove"></button>
+                    <button class="preset-btn" data-theme="ancient_egypt"></button>
+                    <button class="preset-btn" data-theme="viking_runes"></button>
+                    <button class="preset-btn" data-theme="samurai"></button>
                 </div>
             </section>
-
             <section class="settings-section">
                 <h3>Atmósferas & Naturaleza</h3>
                 <div class="theme-presets">
-                    <div class="theme-option">
-                        <button class="preset-btn" data-theme="ocean_blue"></button>
-                        <span class="theme-name">Océano Profundo</span>
-                    </div>
-                    <div class="theme-option">
-                        <button class="preset-btn" data-theme="abyssal_deep"></button>
-                        <span class="theme-name">Fosa Abisal</span>
-                    </div>
-                    <div class="theme-option">
-                        <button class="preset-btn" data-theme="forest_nature"></button>
-                        <span class="theme-name">Bosque Vital</span>
-                    </div>
-                    <div class="theme-option">
-                        <button class="preset-btn" data-theme="emerald_forest"></button>
-                        <span class="theme-name">Selva Esmeralda</span>
-                    </div>
-                    <div class="theme-option">
-                        <button class="preset-btn" data-theme="lava"></button>
-                        <span class="theme-name">Lava Volcánica</span>
-                    </div>
-                    <div class="theme-option">
-                        <button class="preset-btn" data-theme="ice_kingdom"></button>
-                        <span class="theme-name">Reino Helado</span>
-                    </div>
-                    <div class="theme-option">
-                        <button class="preset-btn" data-theme="sakura_zen"></button>
-                        <span class="theme-name">Cerezo Zen</span>
-                    </div>
-                    <div class="theme-option">
-                        <button class="preset-btn" data-theme="desert_mirage"></button>
-                        <span class="theme-name">Espejismo</span>
-                    </div>
+                    <button class="preset-btn" data-theme="ocean_blue"></button>
+                    <button class="preset-btn" data-theme="abyssal_deep"></button>
+                    <button class="preset-btn" data-theme="forest_nature"></button>
+                    <button class="preset-btn" data-theme="emerald_forest"></button>
+                    <button class="preset-btn" data-theme="lava"></button>
+                    <button class="preset-btn" data-theme="ice_kingdom"></button>
+                    <button class="preset-btn" data-theme="sakura_zen"></button>
+                    <button class="preset-btn" data-theme="desert_mirage"></button>
                 </div>
             </section>
-
             <section class="settings-section">
                 <h3>Ciencia Ficción & Cyber</h3>
                 <div class="theme-presets">
-                    <div class="theme-option">
-                        <button class="preset-btn" data-theme="cyber_city"></button>
-                        <span class="theme-name">Ciudad Neón</span>
-                    </div>
-                    <div class="theme-option">
-                        <button class="preset-btn" data-theme="cyberpunk_red"></button>
-                        <span class="theme-name">Cyber Rojo</span>
-                    </div>
-                    <div class="theme-option">
-                        <button class="preset-btn" data-theme="cybercore"></button>
-                        <span class="theme-name">Cybercore</span>
-                    </div>
-                    <div class="theme-option">
-                        <button class="preset-btn" data-theme="matrix"></button>
-                        <span class="theme-name">Código Matrix</span>
-                    </div>
-                    <div class="theme-option">
-                        <button class="preset-btn" data-theme="synthwave"></button>
-                        <span class="theme-name">Synthwave 80s</span>
-                    </div>
-                    <div class="theme-option">
-                        <button class="preset-btn" data-theme="space_nebula"></button>
-                        <span class="theme-name">Nebulosa Cosmica</span>
-                    </div>
-                    <div class="theme-option">
-                        <button class="preset-btn" data-theme="mars_colony"></button>
-                        <span class="theme-name">Colonia Marte</span>
-                    </div>
-                    <div class="theme-option">
-                        <button class="preset-btn" data-theme="galactic_horizon"></button>
-                        <span class="theme-name">Horizonte Estelar</span>
-                    </div>
+                    <button class="preset-btn" data-theme="cyber_city"></button>
+                    <button class="preset-btn" data-theme="cyberpunk_red"></button>
+                    <button class="preset-btn" data-theme="cybercore"></button>
+                    <button class="preset-btn" data-theme="matrix"></button>
+                    <button class="preset-btn" data-theme="synthwave"></button>
+                    <button class="preset-btn" data-theme="space_nebula"></button>
+                    <button class="preset-btn" data-theme="mars_colony"></button>
+                    <button class="preset-btn" data-theme="galactic_horizon"></button>
                 </div>
             </section>
-
             <section class="settings-section">
                 <h3>Cultura Pop & Gaming</h3>
                 <div class="theme-presets">
-                    <div class="theme-option">
-                        <button class="preset-btn" data-theme="persona5"></button>
-                        <span class="theme-name">Phantom Thief</span>
-                    </div>
-                    <div class="theme-option">
-                        <button class="preset-btn" data-theme="persona3"></button>
-                        <span class="theme-name">Moonlight</span>
-                    </div>
-                    <div class="theme-option">
-                        <button class="preset-btn" data-theme="jojos"></button>
-                        <span class="theme-name">Bizarre Style</span>
-                    </div>
-                    <div class="theme-option">
-                        <button class="preset-btn" data-theme="danganronpa"></button>
-                        <span class="theme-name">Desesperación</span>
-                    </div>
-                    <div class="theme-option">
-                        <button class="preset-btn" data-theme="hello_kitty"></button>
-                        <span class="theme-name">Dulce Hogar</span>
-                    </div>
-                    <div class="theme-option">
-                        <button class="preset-btn" data-theme="miku_hatsune"></button>
-                        <span class="theme-name">Vocaloid Star</span>
-                    </div>
-                    <div class="theme-option">
-                        <button class="preset-btn" data-theme="retro_console"></button>
-                        <span class="theme-name">8-Bits Retro</span>
-                    </div>
+                    <button class="preset-btn" data-theme="persona5"></button>
+                    <button class="preset-btn" data-theme="persona3"></button>
+                    <button class="preset-btn" data-theme="jojos"></button>
+                    <button class="preset-btn" data-theme="danganronpa"></button>
+                    <button class="preset-btn" data-theme="hello_kitty"></button>
+                    <button class="preset-btn" data-theme="miku_hatsune"></button>
+                    <button class="preset-btn" data-theme="retro_console"></button>
                 </div>
             </section>
-
             <section class="settings-section">
                 <h3>Conceptos & Glitch</h3>
                 <div class="theme-presets">
-                    <div class="theme-option">
-                        <button class="preset-btn" data-theme="glitch_void"></button>
-                        <span class="theme-name">Vacío Glitch</span>
-                    </div>
-                    <div class="theme-option">
-                        <button class="preset-btn" data-theme="void_terror"></button>
-                        <span class="theme-name">Terror del Vacío</span>
-                    </div>
-                    <div class="theme-option">
-                        <button class="preset-btn" data-theme="liminal_space"></button>
-                        <span class="theme-name">Espacio Liminal</span>
-                    </div>
-                    <div class="theme-option">
-                        <button class="preset-btn" data-theme="gothic"></button>
-                        <span class="theme-name">Catedral Gótica</span>
-                    </div>
-                    <div class="theme-option">
-                        <button class="preset-btn" data-theme="steampunk"></button>
-                        <span class="theme-name">Vapor & Engrane</span>
-                    </div>
-                    <div class="theme-option">
-                        <button class="preset-btn" data-theme="toxic_slime"></button>
-                        <span class="theme-name">Residuo Tóxico</span>
-                    </div>
-                    <div class="theme-option">
-                        <button class="preset-btn" data-theme="fallout"></button>
-                        <span class="theme-name">Refugio Nuclear</span>
-                    </div>
-                    <div class="theme-option">
-                        <button class="preset-btn" data-theme="doodle_sketch"></button>
-                        <span class="theme-name">Boceto a Lápiz</span>
-                    </div>
+                    <button class="preset-btn" data-theme="glitch_void"></button>
+                    <button class="preset-btn" data-theme="void_terror"></button>
+                    <button class="preset-btn" data-theme="liminal_space"></button>
+                    <button class="preset-btn" data-theme="gothic"></button>
+                    <button class="preset-btn" data-theme="steampunk"></button>
+                    <button class="preset-btn" data-theme="toxic_slime"></button>
+                    <button class="preset-btn" data-theme="fallout"></button>
+                    <button class="preset-btn" data-theme="doodle_sketch"></button>
                 </div>
             </section>
-
-            <section class="settings-section">
-                <h3>Ajustes de Grid</h3>
-                <div class="control-group">
-                    <label>Escala de Aplicaciones</label>
-                    <input type="range" id="config-icon-size" min="80" max="250" value="120">
-                </div>
-            </section>
-
-            <section class="settings-section">
-                <h3>Respaldo & Seguridad</h3>
-                <div style="display: flex; gap: 10px; flex-direction: column;">
-                    <button id="export-data" class="primary-btn" style="width:100%; justify-content:center; background: rgba(16, 185, 129, 0.1); color: #10b981; border: 1px solid rgba(16, 185, 129, 0.2);">
-                        <i class="fas fa-download"></i> Exportar Configuración
-                    </button>
-                    <button id="import-data-trigger" class="primary-btn" style="width:100%; justify-content:center; background: rgba(59, 130, 246, 0.1); color: #3b82f6; border: 1px solid rgba(59, 130, 246, 0.2);">
-                        <i class="fas fa-upload"></i> Importar Configuración
-                    </button>
-                    <input type="file" id="import-data-file" accept=".json" style="display: none;">
-                </div>
-            </section>
-
-            <button id="reset-theme" class="primary-btn" style="width:100%; justify-content:center; background: rgba(255,255,255,0.05); color: #fff; margin-bottom: 10px;">
-                Restaurar Estilo Base
-            </button>
-
-            <button id="factory-reset" class="primary-btn" style="width:100%; justify-content:center; background: rgba(239, 68, 68, 0.1); color: #ef4444; border: 1px solid rgba(239, 68, 68, 0.2);">
-                <i class="fas fa-trash-alt"></i> Borrar Todo (Reset Fábrica)
-            </button>
         </div>
     </aside>
 
-    <!-- Modal de Información -->
-    <div id="info-modal" class="info-modal">
-        <div class="info-modal-content">
-            <h2 id="info-title">App</h2>
-            <div class="info-divider"></div>
-            <p id="info-desc"></p>
-            <button id="close-info" class="primary-btn">Cerrar</button>
-        </div>
-    </div>
-
-    <script type="module" src="js/app.js"></script>
+    <script src="js/app.js"></script>
     <script>
         if ('serviceWorker' in navigator) {
             window.addEventListener('load', () => {
                 navigator.serviceWorker.register('./sw.js')
-                    .then(reg => console.log('SW registrado', reg))
-                    .catch(err => console.warn('Error al registrar SW', err));
+                    .then(reg => console.log('SW Online'))
+                    .catch(err => console.log('SW Error', err));
             });
         }
     </script>

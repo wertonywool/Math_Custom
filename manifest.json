@@ -1,7 +1,7 @@
 {
-  "name": "PagNav 2.0",
-  "short_name": "PagNav",
-  "description": "Tu Dashboard Personal en la Nube",
+  "name": "Math Master Pro",
+  "short_name": "MathMaster",
+  "description": "Entrenamiento matemático ultra-rápido offline",
   "start_url": "index.html",
   "display": "standalone",
   "background_color": "#09090b",
